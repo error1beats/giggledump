@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiggleDump™ — The Internet's Premier Laughter Landfill</title>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     GIGGLEDUMP — single-file site, FunnyJunk-era energy
+     ───────────────────────────────────────────────────────────────────
+     ► PAGES: Home / Shop / Hall of Fame / FAQ / Thanks (hash routing)
+     ► STRIPE: search for "STRIPE_CONFIG" in the script section below and
+       paste your keys. Full setup steps are in the comments there.
+     ► PRODUCT: search for "PRODUCT" in the script section below to edit the
+       placeholder product (name, price, emoji, bullets).
+     ═══════════════════════════════════════════════════════════════════ -->
+
+<style>
+  :root{
+    --fj-yellow:   #FFF200;  /* the sacred background */
+    --fj-orange:   #FF9900;  /* header / tabs */
+    --fj-orange-d: #D97B00;  /* borders, hover */
+    --fj-ink:      #1A1A1A;  /* outlines & text */
+    --fj-white:    #FFFFFF;
+    --fj-green:    #2ECC40;  /* thumbs up / BUY */
+    --fj-red:      #FF4136;  /* thumbs down / sale tag */
+    --shadow: 6px 6px 0 var(--fj-ink);
+    --display: Impact, 'Arial Black', sans-serif;
+    --body: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive, sans-serif;
+    --mono: 'Courier New', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background: var(--fj-yellow);
+    color: var(--fj-ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.45;
+    /* Comic arrow cursor — yellow with black outline */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L4 22 L9.5 17 L13 25.5 L16.5 24 L13 16 L20 15.5 Z' fill='%23FFF200' stroke='%231a1a1a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+    overflow-x: hidden;
+  }
+
+  a, button, summary, input, select{
+    /* Green comic arrow on clickables */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 2 L4 22 L9.5 17 L13 25.5 L16.5 24 L13 16 L20 15.5 Z' fill='%232ECC40' stroke='%231a1a1a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, pointer;
+  }
+
+  :focus-visible{ outline: 3px dashed var(--fj-ink); outline-offset: 2px; }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .site-header{
+    background: linear-gradient(180deg, #FFB347 0%, var(--fj-orange) 60%, #F08A00 100%);
+    border-bottom: 4px solid var(--fj-ink);
+    padding: 14px 16px 10px;
+    display:flex; align-items:flex-end; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+  }
+  .logo{
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    letter-spacing: 1px;
+    color: var(--fj-yellow);
+    -webkit-text-stroke: 2px var(--fj-ink);
+    text-shadow: 4px 4px 0 var(--fj-ink);
+    line-height: .9;
+    text-decoration:none;
+    display:inline-block;
+    transform: rotate(-1.5deg);
+  }
+  .logo span{ color:#fff; }
+  .logo-sub{
+    font-size:.8rem; font-weight:bold; color:var(--fj-ink);
+    background:var(--fj-yellow); border:2px solid var(--fj-ink);
+    display:inline-block; padding:1px 8px; transform:rotate(-1.5deg);
+    box-shadow:2px 2px 0 var(--fj-ink); margin-top:6px;
+  }
+  .visitor-box{
+    font-family:var(--mono); font-weight:bold; font-size:.85rem;
+    background:#101010; color:#39FF14; border:3px solid var(--fj-ink);
+    padding:6px 10px; box-shadow:3px 3px 0 var(--fj-ink);
+    text-align:right;
+  }
+  .visitor-box small{ display:block; color:#9aff8a; font-size:.62rem; letter-spacing:1px; }
+
+  /* ── NAV TABS ───────────────────────────────────────── */
+  .tabs{
+    display:flex; gap:6px; flex-wrap:wrap;
+    background: var(--fj-orange-d);
+    padding: 8px 12px 0;
+    border-bottom: 4px solid var(--fj-ink);
+  }
+  .tab{
+    font-family: var(--display);
+    font-size: 1.05rem;
+    letter-spacing:.5px;
+    text-decoration:none;
+    color: var(--fj-ink);
+    background: var(--fj-orange);
+    border: 3px solid var(--fj-ink);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 8px 16px 6px;
+    position: relative;
+    top: 4px;
+    transition: top .1s;
+  }
+  .tab:hover{ top:1px; background:#FFB347; }
+  .tab.active{ background: var(--fj-yellow); top:0; padding-bottom:10px; }
+  .tab .badge-new{
+    font-family: var(--body); font-size:.6rem; font-weight:bold;
+    background: var(--fj-red); color:#fff; border:2px solid var(--fj-ink);
+    border-radius: 6px; padding:0 4px; vertical-align: top;
+    animation: blinker 1s steps(2,start) infinite;
+  }
+  @keyframes blinker{ to{ visibility:hidden; } }
+
+  /* ── TICKER ─────────────────────────────────────────── */
+  .ticker{
+    background: var(--fj-ink); color: var(--fj-yellow);
+    border-bottom: 4px solid var(--fj-ink);
+    overflow:hidden; white-space:nowrap; font-weight:bold; font-size:.9rem;
+  }
+  .ticker-track{
+    display:inline-block; padding:6px 0;
+    animation: tick 28s linear infinite;
+  }
+  .ticker-track span{ margin: 0 28px; }
+  @keyframes tick{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ── LAYOUT ─────────────────────────────────────────── */
+  main{ max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+  .page{ display:none; }
+  .page.active{ display:block; animation: pagein .25s ease-out; }
+  @keyframes pagein{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none;} }
+
+  .page-title{
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+    margin: 4px 0 18px;
+    transform: rotate(-.6deg);
+    text-shadow: 3px 3px 0 #fff;
+  }
+
+  .card{
+    background: var(--fj-white);
+    border: 3px solid var(--fj-ink);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 16px;
+    margin-bottom: 26px;
+  }
+
+  /* ── MEME FEED ──────────────────────────────────────── */
+  .meme-title{ font-family:var(--display); font-size:1.3rem; letter-spacing:.3px; margin-bottom:10px; }
+  .meme-art{
+    border:3px solid var(--fj-ink); border-radius:8px;
+    font-size: clamp(2.6rem, 9vw, 4.2rem);
+    text-align:center; padding: 30px 10px;
+    user-select:none;
+  }
+  .meme-caption{
+    font-family: var(--display); text-align:center; font-size:1.2rem;
+    color:#fff; -webkit-text-stroke:1px var(--fj-ink);
+    text-shadow:2px 2px 0 var(--fj-ink);
+    margin-top:-14px; position:relative;
+  }
+  .meme-bar{ display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .vote{
+    font-family: var(--body); font-weight:bold; font-size:1rem;
+    border:3px solid var(--fj-ink); border-radius:8px;
+    padding:6px 12px; background:#f2f2f2;
+    box-shadow:3px 3px 0 var(--fj-ink);
+    transition: transform .08s;
+  }
+  .vote:active{ transform: translate(3px,3px); box-shadow:0 0 0 var(--fj-ink); }
+  .vote.up{ background: var(--fj-green); color:#fff; }
+  .vote.down{ background: var(--fj-red); color:#fff; }
+  .meme-comments{ margin-left:auto; font-size:.85rem; color:#555; }
+
+  /* ── SHOP ───────────────────────────────────────────── */
+  .product-grid{ display:grid; grid-template-columns: 1fr 1.2fr; gap:20px; align-items:start; }
+  @media (max-width: 720px){ .product-grid{ grid-template-columns:1fr; } }
+
+  .product-img{
+    border:3px solid var(--fj-ink); border-radius:10px;
+    background: repeating-linear-gradient(45deg, #FFD34D 0 22px, var(--fj-yellow) 22px 44px);
+    font-size: clamp(4rem, 16vw, 7rem);
+    text-align:center; padding: 46px 10px;
+    position:relative; user-select:none;
+  }
+  .sale-tag{
+    position:absolute; top:-14px; right:-12px;
+    background:var(--fj-red); color:#fff;
+    font-family:var(--display); font-size:1rem;
+    border:3px solid var(--fj-ink); border-radius:50%;
+    width:84px; height:84px; display:flex; align-items:center; justify-content:center;
+    text-align:center; line-height:1; transform:rotate(12deg);
+    box-shadow:3px 3px 0 var(--fj-ink);
+    animation: wob 2.4s ease-in-out infinite;
+  }
+  @keyframes wob{ 0%,100%{ transform:rotate(8deg);} 50%{ transform:rotate(16deg);} }
+
+  .product-name{ font-family:var(--display); font-size:1.9rem; line-height:1; }
+  .product-tagline{ color:#555; margin:6px 0 12px; font-style:italic; }
+  .price-row{ display:flex; align-items:baseline; gap:10px; margin:10px 0; }
+  .price{ font-family:var(--display); font-size:2.4rem; color:var(--fj-green); -webkit-text-stroke:1px var(--fj-ink); }
+  .price-was{ text-decoration:line-through; color:#999; font-weight:bold; }
+  .bullets{ list-style:none; margin:12px 0; }
+  .bullets li{ margin:7px 0; padding-left:26px; position:relative; font-weight:bold; }
+  .bullets li::before{ content:"👉"; position:absolute; left:0; }
+
+  .qty-row{ display:flex; align-items:center; gap:10px; margin:14px 0; font-weight:bold; }
+  .qty-row select{
+    font-family:var(--body); font-weight:bold; font-size:1rem;
+    border:3px solid var(--fj-ink); border-radius:8px; padding:6px 8px;
+    background:#fff; box-shadow:3px 3px 0 var(--fj-ink);
+  }
+
+  .buy-btn{
+    display:block; width:100%;
+    font-family:var(--display); font-size:1.7rem; letter-spacing:1px;
+    color:#fff; background: var(--fj-green);
+    border:4px solid var(--fj-ink); border-radius:12px;
+    padding:14px; box-shadow: var(--shadow);
+    text-shadow:2px 2px 0 rgba(0,0,0,.35);
+    transition: transform .08s;
+  }
+  .buy-btn:hover{ animation: jiggle .35s ease-in-out; background:#3fdc52; }
+  .buy-btn:active{ transform: translate(6px,6px); box-shadow:0 0 0 var(--fj-ink); }
+  @keyframes jiggle{ 25%{ transform:rotate(-1.4deg);} 75%{ transform:rotate(1.4deg);} }
+
+  .pay-status{ margin-top:10px; font-weight:bold; min-height:1.4em; }
+  .fine-print{ font-size:.75rem; color:#777; margin-top:12px; }
+  .secure-row{ display:flex; gap:8px; align-items:center; margin-top:10px; font-size:.8rem; font-weight:bold; color:#444; }
+
+  /* ── HALL OF FAME ───────────────────────────────────── */
+  .fame-table{ width:100%; border-collapse:collapse; font-weight:bold; }
+  .fame-table th, .fame-table td{ border:3px solid var(--fj-ink); padding:9px 10px; text-align:left; background:#fff; }
+  .fame-table th{ background:var(--fj-orange); font-family:var(--display); letter-spacing:.5px; font-weight:normal; font-size:1.05rem; }
+  .fame-table tr:first-child td{ background:#FFF7B0; }
+  .fame-score{ color:var(--fj-green); white-space:nowrap; }
+
+  /* ── FAQ ────────────────────────────────────────────── */
+  .faq-item{ border:3px solid var(--fj-ink); border-radius:10px; background:#fff; box-shadow:4px 4px 0 var(--fj-ink); margin-bottom:14px; overflow:hidden; }
+  .faq-item summary{ font-family:var(--display); font-size:1.1rem; padding:12px 14px; list-style:none; }
+  .faq-item summary::before{ content:"▶ "; }
+  .faq-item[open] summary::before{ content:"▼ "; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-body{ padding: 0 14px 14px; border-top:3px dashed var(--fj-ink); padding-top:10px; }
+
+  /* ── THANKS ─────────────────────────────────────────── */
+  .thanks-wrap{ text-align:center; padding:30px 10px; }
+  .thanks-big{ font-size:4rem; }
+  .thanks-title{ font-family:var(--display); font-size:2.4rem; color:var(--fj-green); -webkit-text-stroke:1px var(--fj-ink); text-shadow:3px 3px 0 var(--fj-ink); }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  .site-footer{
+    border-top:4px solid var(--fj-ink); background:var(--fj-orange);
+    text-align:center; font-size:.8rem; font-weight:bold; padding:14px 10px 18px;
+  }
+  .site-footer p{ margin:3px 0; }
+
+  /* ── CURSOR FX LAYER ────────────────────────────────── */
+  #fx-layer{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+  .fx-emoji{
+    position:absolute; font-size:20px; will-change: transform, opacity;
+    animation: fx-fall .9s ease-out forwards;
+  }
+  @keyframes fx-fall{
+    0%{ transform: translate(0,0) rotate(0deg) scale(1); opacity:1; }
+    100%{ transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.5); opacity:0; }
+  }
+  .fx-plus{
+    position:absolute; font-family:var(--display); font-size:1.2rem;
+    color: var(--fj-green); -webkit-text-stroke:1px var(--fj-ink);
+    text-shadow:2px 2px 0 var(--fj-ink);
+    animation: fx-rise .8s ease-out forwards; white-space:nowrap;
+  }
+  @keyframes fx-rise{
+    0%{ transform: translateY(0) scale(.8); opacity:1; }
+    100%{ transform: translateY(-56px) scale(1.25); opacity:0; }
+  }
+
+  /* ── MODAL (Stripe setup helper) ────────────────────── */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,.55);
+    display:none; align-items:center; justify-content:center; z-index:10000; padding:16px;
+  }
+  .modal-backdrop.open{ display:flex; }
+  .modal{
+    background:#fff; border:4px solid var(--fj-ink); border-radius:12px;
+    box-shadow:8px 8px 0 var(--fj-ink); max-width:520px; width:100%;
+    padding:20px; max-height:85vh; overflow:auto;
+  }
+  .modal h3{ font-family:var(--display); font-size:1.5rem; margin-bottom:10px; }
+  .modal ol{ margin:10px 0 10px 22px; }
+  .modal li{ margin:8px 0; }
+  .modal code{ font-family:var(--mono); background:#FFF7B0; border:1px solid var(--fj-ink); padding:1px 5px; border-radius:4px; font-size:.85em; }
+  .modal-close{
+    font-family:var(--display); font-size:1rem; margin-top:12px;
+    background:var(--fj-orange); border:3px solid var(--fj-ink); border-radius:8px;
+    padding:8px 18px; box-shadow:3px 3px 0 var(--fj-ink);
+  }
+  .modal-close:active{ transform:translate(3px,3px); box-shadow:0 0 0 var(--fj-ink); }
+
+  /* Reduced motion: calm everything down */
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track, .sale-tag, .tab .badge-new{ animation:none; }
+    .buy-btn:hover{ animation:none; }
+    .page.active{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="fx-layer" aria-hidden="true"></div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div>
+    <a class="logo" href="#home">Giggle<span>Dump</span>™</a><br>
+    <span class="logo-sub">the internet's premier laughter landfill — est. 2009</span>
+  </div>
+  <div class="visitor-box" aria-label="Visitor counter">
+    <small>TOTAL VISITORS</small>
+    <span id="visitor-count">13,372,156</span>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="tabs" aria-label="Main navigation">
+  <a class="tab" href="#home" data-page="home">HOME</a>
+  <a class="tab" href="#shop" data-page="shop">SHOP <span class="badge-new">NEW!</span></a>
+  <a class="tab" href="#fame" data-page="fame">HALL OF FAME</a>
+  <a class="tab" href="#faq" data-page="faq">FAQ</a>
+</nav>
+
+<!-- ═══ TICKER ═══ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<main>
+
+  <!-- ═══════════════ PAGE: HOME ═══════════════ -->
+  <section class="page" id="page-home" aria-label="Home">
+    <h1 class="page-title">🔥 FRESHEST DUMPS OF THE DAY 🔥</h1>
+
+    <article class="card">
+      <h2 class="meme-title">POV: the wifi router after you unplug it for 10 seconds</h2>
+      <div class="meme-art" role="img" aria-label="A meditating figure with a wifi signal">🧘📶✨</div>
+      <p class="meme-caption">IT HAS ASCENDED</p>
+      <div class="meme-bar">
+        <button class="vote up" data-count="48211">👍 <span>48,211</span></button>
+        <button class="vote down" data-count="302">👎 <span>302</span></button>
+        <span class="meme-comments">💬 1,204 comments</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 class="meme-title">My bank account watching me add a third streaming service</h2>
+      <div class="meme-art" role="img" aria-label="Wide eyes watching money fly away">👁️👄👁️ 💸💸</div>
+      <p class="meme-caption">SIR THIS IS A WALLET NOT A BUFFET</p>
+      <div class="meme-bar">
+        <button class="vote up" data-count="35980">👍 <span>35,980</span></button>
+        <button class="vote down" data-count="871">👎 <span>871</span></button>
+        <span class="meme-comments">💬 967 comments</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 class="meme-title">Day 4 of the group project: the one guy doing everything</h2>
+      <div class="meme-art" role="img" aria-label="A horse carrying a giant stack of books">🐴📚📚📚📚</div>
+      <p class="meme-caption">"WE" GOT AN A</p>
+      <div class="meme-bar">
+        <button class="vote up" data-count="29455">👍 <span>29,455</span></button>
+        <button class="vote down" data-count="120">👎 <span>120</span></button>
+        <span class="meme-comments">💬 2,310 comments</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 class="meme-title">Yanking the microwave door open at 0:01</h2>
+      <div class="meme-art" role="img" aria-label="A ninja next to a timer">🥷⏱️💥</div>
+      <p class="meme-caption">BOMB DEFUSED. DINNER SAVED.</p>
+      <div class="meme-bar">
+        <button class="vote up" data-count="51002">👍 <span>51,002</span></button>
+        <button class="vote down" data-count="44">👎 <span>44</span></button>
+        <span class="meme-comments">💬 3,008 comments</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2 class="meme-title">The 1% battery notification vs. me, a thrill seeker</h2>
+      <div class="meme-art" role="img" aria-label="A battery and a determined face">🔋😤🎢</div>
+      <p class="meme-caption">LIVING ON THE EDGE (OF SHUTDOWN)</p>
+      <div class="meme-bar">
+        <button class="vote up" data-count="18733">👍 <span>18,733</span></button>
+        <button class="vote down" data-count="98">👎 <span>98</span></button>
+        <span class="meme-comments">💬 540 comments</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══════════════ PAGE: SHOP ═══════════════ -->
+  <section class="page" id="page-shop" aria-label="Shop">
+    <h1 class="page-title">🛒 THE GIGGLESHOP 🛒</h1>
+
+    <!-- ╔═══════════════════════════════════════════════════════════╗
+         ║  PLACEHOLDER PRODUCT — the text below is rendered from    ║
+         ║  the PRODUCT object in the script code. Edit it there.          ║
+         ╚═══════════════════════════════════════════════════════════╝ -->
+    <div class="card">
+      <div class="product-grid">
+        <div class="product-img" id="product-img" role="img" aria-label="Product image">
+          📦
+          <div class="sale-tag">66%<br>OFF*</div>
+        </div>
+        <div>
+          <h2 class="product-name" id="product-name">Mystery Meme Box™</h2>
+          <p class="product-tagline" id="product-tagline"></p>
+          <div class="price-row">
+            <span class="price" id="product-price">$9.99</span>
+            <span class="price-was" id="product-was">$29.99</span>
+          </div>
+          <ul class="bullets" id="product-bullets"></ul>
+          <div class="qty-row">
+            <label for="qty">QTY:</label>
+            <select id="qty" aria-label="Quantity">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9</option><option>10</option>
+            </select>
+            <span>Total: <span id="total">$9.99</span></span>
+          </div>
+          <button class="buy-btn" id="buy-btn">😂 BUY NOW — TAKE MY MONEY 😂</button>
+          <p class="pay-status" id="pay-status" role="status"></p>
+          <div class="secure-row">🔒 Secure checkout powered by Stripe. We never see your card.</div>
+          <p class="fine-print">*Compared to a price we invented. Shipping calculated at checkout. Memes not guaranteed to be funny, fresh, or memes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PAGE: HALL OF FAME ═══════════════ -->
+  <section class="page" id="page-fame" aria-label="Hall of Fame">
+    <h1 class="page-title">🏆 ALL-TIME LEGENDS 🏆</h1>
+    <div class="card">
+      <table class="fame-table">
+        <thead>
+          <tr><th>#</th><th>POST</th><th>LEGEND</th><th>FUNNY POINTS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>"accidentally said 'you too' to the waiter, fled the country"</td><td>xX_DankLord_Xx</td><td class="fame-score">+999,999</td></tr>
+          <tr><td>2</td><td>"my GPS said 'you have arrived' and honestly? I needed that"</td><td>toast_enthusiast</td><td class="fame-score">+874,210</td></tr>
+          <tr><td>3</td><td>"CAPTCHA asked if I'm a robot and I hesitated"</td><td>beep_boop_carl</td><td class="fame-score">+790,556</td></tr>
+          <tr><td>4</td><td>"left a tab open since 2019. it's family now"</td><td>RAM_eater_9000</td><td class="fame-score">+645,002</td></tr>
+          <tr><td>5</td><td>"set 14 alarms, woke up to none, dreamed I was on time"</td><td>snooze_wizard</td><td class="fame-score">+512,977</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PAGE: FAQ ═══════════════ -->
+  <section class="page" id="page-faq" aria-label="FAQ">
+    <h1 class="page-title">❓ FREQUENTLY ASKED QUESTIONS ❓</h1>
+
+    <details class="faq-item">
+      <summary>What is GiggleDump?</summary>
+      <div class="faq-body">A landfill, but for laughter. You bring the scrolling, we bring the dumps. Everybody wins, especially the visitor counter.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Is the Mystery Meme Box real?</summary>
+      <div class="faq-body">It's a <strong>placeholder product</strong> — the site owner can swap in a real product by editing the <code>PRODUCT</code> object and the Stripe settings in the page's code. Until then, the box exists in a quantum state of "extremely purchasable."</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do payments work?</summary>
+      <div class="faq-body">Checkout runs through <strong>Stripe</strong>. When you hit BUY NOW you're sent to Stripe's secure payment page — your card details go to Stripe, never to us. We couldn't store them if we tried. We can barely store memes.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why does my cursor look like this?</summary>
+      <div class="faq-body">That's the Premium Cursor Experience™. It costs nothing and follows you everywhere on this site, like a clingy golden retriever made of emojis. You're welcome.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I get a refund?</summary>
+      <div class="faq-body">Emotionally? No, those laughs are spent. Financially? Sure — refund policy is whatever the site owner sets up in their Stripe dashboard.</div>
+    </details>
+  </section>
+
+  <!-- ═══════════════ PAGE: THANKS (post-checkout) ═══════════════ -->
+  <section class="page" id="page-thanks" aria-label="Order confirmed">
+    <div class="card thanks-wrap">
+      <div class="thanks-big">🎉📦🎉</div>
+      <h1 class="thanks-title">ORDER CONFIRMED!</h1>
+      <p style="font-weight:bold; margin-top:8px;">Your Mystery Meme Box is being lovingly hurled into a shipping truck.</p>
+      <p style="margin-top:6px;">A receipt is on its way to your inbox. <a href="#home">Back to the dumps →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <p>© 2009–forever GiggleDump™ Industries LLC. All wrongs reserved.</p>
+  <p>Best viewed at 1024×768 with the volume way too loud. 🖥️🔊</p>
+</footer>
+
+<!-- ═══ STRIPE SETUP MODAL ═══ -->
+<div class="modal-backdrop" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+  <div class="modal">
+    <h3 id="setup-title">🔧 Almost there — connect Stripe!</h3>
+    <p>This BUY button is fully wired up, it just needs <strong>your</strong> Stripe details. Open this file in a code editor, find <code>STRIPE_CONFIG</code>, and do ONE of these:</p>
+    <ol>
+      <li><strong>Easiest:</strong> In your Stripe Dashboard, create a <strong>Payment Link</strong> for your product and paste its URL into <code>paymentLink</code>. Done.</li>
+      <li><strong>Classic:</strong> Paste your <strong>publishable key</strong> (<code>pk_live_...</code> or <code>pk_test_...</code>) into <code>publishableKey</code>, create a Product + Price in the Dashboard and paste the <strong>Price ID</strong> (<code>price_...</code>) into <code>priceId</code>. Then enable <em>client-only integration</em> under Settings → Checkout in your Stripe Dashboard.</li>
+    </ol>
+    <p style="font-size:.85rem; color:#555;">Heads up: live checkout needs the page served over http(s) — host it or run a local server. Use <code>pk_test_</code> keys to test without real money.</p>
+    <button class="modal-close" id="modal-close">GOT IT 👍</button>
+  </div>
+</div>
+
+<script>
+/* ═════════════════════════════════════════════════════════════════════
+   ████  EDIT ZONE — PRODUCT + STRIPE  ████
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ── PLACEHOLDER PRODUCT ──────────────────────────────────────────────
+   Edit these fields and the shop page updates automatically.
+   NOTE: the price shown here is cosmetic — the amount actually charged
+   is whatever the Stripe Price / Payment Link is set to. Keep them in sync! */
+const PRODUCT = {
+  name:    "Mystery Meme Box™",
+  tagline: "A real cardboard box. Contents: legally unverifiable.",
+  emoji:   "📦",
+  price:   9.99,        // display price (USD)
+  wasPrice: 29.99,      // fake "was" price for the strikethrough. Set to 0 to hide.
+  bullets: [
+    "1× physical box (cardboard, artisanal, box-shaped)",
+    "Contains between 0 and ∞ memes",
+    "Certified Funny™ by our unpaid intern",
+    "Doubles as a hat in emergencies",
+    "Ships in 3–5 business moods"
+  ]
+};
+
+/* ── STRIPE CONFIG ────────────────────────────────────────────────────
+   OPTION A (easiest): create a Payment Link in the Stripe Dashboard
+     (Products → your product → Create payment link) and paste it below.
+     If paymentLink is set, the BUY button simply opens it.
+
+   OPTION B (classic client-only Checkout, no backend needed):
+     1. Dashboard → Developers → API keys → copy the PUBLISHABLE key.
+     2. Dashboard → Products → create product + price → copy the Price ID.
+     3. Dashboard → Settings → Checkout → enable "client-only integration".
+     4. Paste both below. Test with pk_test_ keys first!
+
+   Either way, card data goes straight to Stripe — never through this page. */
+const STRIPE_CONFIG = {
+  paymentLink:    "",                                  // e.g. "https://buy.stripe.com/xxxxxx"
+  publishableKey: "pk_test_PASTE_YOUR_KEY_HERE",       // e.g. "pk_test_51Abc..."
+  priceId:        "price_PASTE_YOUR_PRICE_ID_HERE"     // e.g. "price_1Abc..."
+};
+
+/* ═════════════════════════════════════════════════════════════════════
+   Everything below makes the site go. Edit at your own giggle.
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* ── Hash router (multiple pages, one document) ── */
+const PAGES = ["home","shop","fame","faq","thanks"];
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  const page = PAGES.includes(h) ? h : "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.page === page));
+  window.scrollTo(0, 0);
+  if (page === "thanks") confettiBurst();
+}
+window.addEventListener("hashchange", route);
+
+/* ── Render the placeholder product from PRODUCT ── */
+function money(n){ return "$" + n.toFixed(2); }
+function renderProduct(){
+  document.getElementById("product-name").textContent = PRODUCT.name;
+  document.getElementById("product-tagline").textContent = PRODUCT.tagline;
+  document.getElementById("product-img").firstChild.textContent = PRODUCT.emoji + " ";
+  document.getElementById("product-price").textContent = money(PRODUCT.price);
+  const was = document.getElementById("product-was");
+  if (PRODUCT.wasPrice > 0) { was.textContent = money(PRODUCT.wasPrice); } else { was.style.display = "none"; }
+  const ul = document.getElementById("product-bullets");
+  ul.innerHTML = "";
+  PRODUCT.bullets.forEach(b => { const li = document.createElement("li"); li.textContent = b; ul.appendChild(li); });
+  updateTotal();
+}
+function updateTotal(){
+  const qty = parseInt(document.getElementById("qty").value, 10) || 1;
+  document.getElementById("total").textContent = money(PRODUCT.price * qty);
+}
+document.getElementById("qty").addEventListener("change", updateTotal);
+
+/* ── Stripe checkout ── */
+function stripeConfigured(){
+  return STRIPE_CONFIG.paymentLink !== "" ||
+    (!STRIPE_CONFIG.publishableKey.includes("PASTE") && !STRIPE_CONFIG.priceId.includes("PASTE"));
+}
+function loadStripeJs(){
+  return new Promise((resolve, reject) => {
+    if (window.Stripe) return resolve(window.Stripe);
+    const s = document.createElement("script");
+    s.src = "https://js.stripe.com/v3/";
+    s.onload = () => window.Stripe ? resolve(window.Stripe) : reject(new Error("Stripe.js loaded weird"));
+    s.onerror = () => reject(new Error("Couldn't load Stripe.js (check your connection / hosting)"));
+    document.head.appendChild(s);
+  });
+}
+async function buyNow(){
+  const status = document.getElementById("pay-status");
+  status.textContent = "";
+
+  // Not configured yet → show the friendly setup modal instead of failing.
+  if (!stripeConfigured()){
+    document.getElementById("setup-modal").classList.add("open");
+    return;
+  }
+
+  // Option A: Payment Link — just open it. (Quantity is handled on Stripe's page.)
+  if (STRIPE_CONFIG.paymentLink){
+    window.open(STRIPE_CONFIG.paymentLink, "_blank", "noopener");
+    return;
+  }
+
+  // Option B: client-only Checkout redirect.
+  const qty = parseInt(document.getElementById("qty").value, 10) || 1;
+  status.textContent = "🧙 Summoning the secure Stripe checkout…";
+  try {
+    const Stripe = await loadStripeJs();
+    const stripe = Stripe(STRIPE_CONFIG.publishableKey);
+    const base = location.origin + location.pathname;
+    const result = await stripe.redirectToCheckout({
+      lineItems: [{ price: STRIPE_CONFIG.priceId, quantity: qty }],
+      mode: "payment",
+      successUrl: base + "#thanks",
+      cancelUrl:  base + "#shop"
+    });
+    if (result && result.error) status.textContent = "😬 " + result.error.message;
+  } catch (err) {
+    status.textContent = "😬 " + err.message;
+  }
+}
+document.getElementById("buy-btn").addEventListener("click", buyNow);
+
+/* Modal close behavior */
+const setupModal = document.getElementById("setup-modal");
+document.getElementById("modal-close").addEventListener("click", () => setupModal.classList.remove("open"));
+setupModal.addEventListener("click", e => { if (e.target === setupModal) setupModal.classList.remove("open"); });
+window.addEventListener("keydown", e => { if (e.key === "Escape") setupModal.classList.remove("open"); });
+
+/* ── SPECIAL CURSOR EFFECT: emoji trail + "+1 FUNNY" on click ── */
+const fxLayer = document.getElementById("fx-layer");
+const FX_EMOJI = ["😂","🤣","💀","🔥","👍","💯","🤡"];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lastSpawn = 0;
+
+window.addEventListener("mousemove", e => {
+  if (reducedMotion) return;
+  const now = performance.now();
+  if (now - lastSpawn < 45) return;           // throttle
+  lastSpawn = now;
+  if (fxLayer.children.length > 40) fxLayer.removeChild(fxLayer.firstChild);
+  const el = document.createElement("span");
+  el.className = "fx-emoji";
+  el.textContent = FX_EMOJI[Math.floor(Math.random() * FX_EMOJI.length)];
+  el.style.left = (e.clientX + 8) + "px";
+  el.style.top  = (e.clientY + 8) + "px";
+  el.style.setProperty("--dx", (Math.random() * 60 - 30) + "px");
+  el.style.setProperty("--dy", (40 + Math.random() * 50) + "px");
+  el.style.setProperty("--rot", (Math.random() * 220 - 110) + "deg");
+  el.addEventListener("animationend", () => el.remove());
+  fxLayer.appendChild(el);
+});
+
+window.addEventListener("click", e => {
+  if (reducedMotion) return;
+  const el = document.createElement("span");
+  el.className = "fx-plus";
+  el.textContent = "+1 FUNNY!";
+  el.style.left = e.clientX + "px";
+  el.style.top  = (e.clientY - 16) + "px";
+  el.addEventListener("animationend", () => el.remove());
+  fxLayer.appendChild(el);
+});
+
+function confettiBurst(){
+  if (reducedMotion) return;
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 3;
+  for (let i = 0; i < 24; i++){
+    const el = document.createElement("span");
+    el.className = "fx-emoji";
+    el.textContent = ["🎉","🎊","📦","😂"][i % 4];
+    el.style.left = cx + "px";
+    el.style.top  = cy + "px";
+    el.style.setProperty("--dx", (Math.random() * 360 - 180) + "px");
+    el.style.setProperty("--dy", (Math.random() * 260 - 60) + "px");
+    el.style.setProperty("--rot", (Math.random() * 540 - 270) + "deg");
+    el.addEventListener("animationend", () => el.remove());
+    fxLayer.appendChild(el);
+  }
+}
+
+/* ── Vote buttons: numbers go up, dopamine goes brrr ── */
+document.querySelectorAll(".vote").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const n = parseInt(btn.dataset.count, 10) + 1;
+    btn.dataset.count = n;
+    btn.querySelector("span").textContent = n.toLocaleString();
+  });
+});
+
+/* ── Ticker + visitor counter ── */
+const TICKER_ITEMS = [
+  "🔥 TRENDING: local man opens 47 tabs, finds none of them",
+  "📦 MYSTERY MEME BOX restocked! (it was never out)",
+  "🏆 xX_DankLord_Xx hits 999,999 funny points, refuses to elaborate",
+  "⚠️ site best viewed at 1024×768 with the volume way too loud",
+  "💸 SHOP NOW: extremely limited supply (this is a lie)",
+  "🖱️ your cursor is now 300% funnier at no extra cost"
+];
+(function buildTicker(){
+  const track = document.getElementById("ticker-track");
+  const half = TICKER_ITEMS.map(t => "<span>" + t + "</span>").join("");
+  track.innerHTML = half + half;   // duplicated for a seamless loop
+})();
+
+(function visitorCounter(){
+  const el = document.getElementById("visitor-count");
+  let n = 13372156 + Math.floor(Math.random() * 900);
+  const draw = () => el.textContent = n.toLocaleString();
+  draw();
+  setInterval(() => { n += 1 + Math.floor(Math.random() * 3); draw(); }, 2500);
+})();
+
+/* ── Boot ── */
+renderProduct();
+route();
+</script>
+</body>
+</html>
